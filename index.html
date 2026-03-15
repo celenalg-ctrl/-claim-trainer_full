@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажер позовних заяв - Олена Фонова</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   LEARNING-OPTIMIZED COLOR PALETTE
+   Primary: deep teal (focus, trust, retention)
+   Secondary: warm amber (highlights, energy)
+   Accent: sage green (success, growth)
+   Background: warm off-white (reduces eye strain)
+   ============================================================ */
+:root {
+  --bg:        #f5f3ee;
+  --surface:   #ffffff;
+  --surface2:  #eef4f3;
+  --border:    #d4e4e1;
+  --border2:   #b8d4cf;
+
+  --teal:      #1a6b63;
+  --teal2:     #2a8a80;
+  --teal3:     #e0f0ee;
+  --teal4:     #c2e4e0;
+
+  --amber:     #b5621e;
+  --amber2:    #d97a30;
+  --amber3:    #fdf0e4;
+  --amber4:    #f7d9b8;
+
+  --sage:      #3a7d5a;
+  --sage2:     #52a878;
+  --sage3:     #e4f2eb;
+  --sage4:     #c2e4d0;
+
+  --red:       #c0392b;
+  --red2:      #e74c3c;
+  --red3:      #fdecea;
+  --red4:      #f5c6c2;
+
+  --text:      #1c2b2a;
+  --text2:     #3d5250;
+  --muted:     #7a9896;
+  --muted2:    #a8bfbd;
+
+  --shadow-sm: 0 1px 3px rgba(26,107,99,.08);
+  --shadow:    0 3px 12px rgba(26,107,99,.10);
+  --shadow-lg: 0 8px 28px rgba(26,107,99,.13);
+
+  --r-sm: 6px;
+  --r:    12px;
+  --r-lg: 18px;
+
+  --font-body: 'DM Sans', sans-serif;
+  --font-head: 'Fraunces', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.65;
+  font-size: 15px;
+}
+
+/* LAYOUT */
+.page { max-width: 900px; margin: 0 auto; padding: 0 20px 60px; }
+
+/* HEADER */
+.header {
+  padding: 36px 0 28px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.header-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.header-brand { display: flex; align-items: center; gap: 14px; }
+.brand-icon {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal2) 100%);
+  border-radius: var(--r);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+}
+.brand-text {}
+.brand-title {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--teal);
+  line-height: 1.2;
+}
+.brand-title em { font-style: italic; color: var(--amber); }
+.brand-sub {
+  font-size: 12px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  letter-spacing: .5px;
+  margin-top: 3px;
+}
+.header-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+.meta-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text2);
+}
+.meta-pill.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+/* PROCESS SWITCHER */
+.switcher-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.sw-btn {
+  padding: 14px 18px;
+  border-radius: var(--r);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  display: flex; flex-direction: column; gap: 4px;
+  transition: all .2s ease;
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+}
+.sw-btn:hover { border-color: var(--teal4); background: var(--teal3); }
+.sw-btn.active-gpk {
+  border-color: var(--teal2);
+  background: linear-gradient(135deg, var(--teal3) 0%, var(--surface) 100%);
+  box-shadow: 0 0 0 3px var(--teal4), var(--shadow);
+}
+.sw-btn.active-cpk {
+  border-color: var(--amber2);
+  background: linear-gradient(135deg, var(--amber3) 0%, var(--surface) 100%);
+  box-shadow: 0 0 0 3px var(--amber4), var(--shadow);
+}
+.sw-name {
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.sw-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: .5px;
+}
+.sw-hint { font-size: 12px; color: var(--text2); margin-top: 2px; line-height: 1.4; }
+
+/* SECTION LABELS */
+.sec-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.sec-label::before {
+  content: '';
+  display: block;
+  width: 14px; height: 2px;
+  background: var(--teal2);
+  border-radius: 2px;
+}
+.sec-label.amber::before { background: var(--amber2); }
+.sec-label.sage::before { background: var(--sage2); }
+
+/* TIPS TOGGLE */
+.tips-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px; flex-wrap: wrap;
+}
+.tips-toggle {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 100px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all .2s;
+}
+.tips-toggle:hover { border-color: var(--teal4); color: var(--teal); background: var(--teal3); }
+.tips-toggle.open { background: var(--teal); color: #fff; border-color: var(--teal); }
+.tips-toggle svg { width: 14px; height: 14px; transition: transform .3s; }
+.tips-toggle.open svg { transform: rotate(180deg); }
+.tips-hint { font-size: 11.5px; color: var(--muted); }
+
+/* TIPS PANEL */
+.tips-panel {
+  display: none;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: slideDown .25s ease;
+}
+.tips-panel.open { display: block; }
+@keyframes slideDown { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+.tips-stripe { height: 4px; background: linear-gradient(90deg, var(--teal) 0%, var(--teal2) 40%, var(--sage2) 70%, var(--amber2) 100%); }
+.tips-body { padding: 24px; }
+
+.tips-tabs {
+  display: flex; gap: 0;
+  border-bottom: 1.5px solid var(--border);
+  margin-bottom: 22px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.tt {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: .8px; text-transform: uppercase;
+  padding: 9px 16px;
+  border: none; background: transparent;
+  color: var(--muted); cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  margin-bottom: -1.5px;
+  white-space: nowrap;
+  transition: all .2s;
+}
+.tt:hover { color: var(--teal); }
+.tt.active { color: var(--teal); border-bottom-color: var(--teal); }
+
+.tpane { display: none; }
+.tpane.active { display: block; }
+
+.tip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media(max-width:620px){ .tip-grid { grid-template-columns: 1fr; } }
+
+.tip-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 14px 16px;
+}
+.tip-card-title {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  color: var(--teal); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.tip-card-title .num {
+  width: 20px; height: 20px;
+  background: var(--teal); color: #fff;
+  border-radius: 50%;
+  font-size: 10px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.tip-card-title .num.amber { background: var(--amber); }
+.tip-card-title .num.sage { background: var(--sage); }
+.tip-card-title .num.red { background: var(--red); }
+.tip-body { font-size: 12.5px; color: var(--text2); line-height: 1.55; }
+.tip-body strong { color: var(--text); font-size: 11.5px; display: block; margin-bottom: 3px; font-family: var(--font-body); font-weight: 600; }
+
+.norm-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.nc {
+  font-family: var(--font-mono);
+  font-size: 10px; padding: 3px 9px;
+  border-radius: 100px;
+  background: var(--teal3); color: var(--teal);
+  border: 1px solid var(--teal4);
+}
+.nc.amber { background: var(--amber3); color: var(--amber); border-color: var(--amber4); }
+.nc.red { background: var(--red3); color: var(--red); border-color: var(--red4); }
+
+.tip-warn {
+  background: var(--amber3);
+  border: 1.5px solid var(--amber4);
+  border-radius: var(--r);
+  padding: 12px 16px;
+  font-size: 12.5px; color: var(--text2);
+  line-height: 1.5; margin-top: 14px;
+}
+.tip-warn strong {
+  font-family: var(--font-mono);
+  font-size: 10px; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--amber);
+  display: block; margin-bottom: 5px;
+}
+
+/* MANDATORY BLOCK WARNING */
+.must-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .5px;
+  padding: 2px 7px; border-radius: 3px;
+  background: var(--red); color: #fff;
+  margin-left: 6px; vertical-align: middle;
+}
+
+
+
+/* ANALYZE BUTTON */
+.btn-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 32px; }
+.btn-analyze {
+  font-family: var(--font-mono);
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 13px 28px; border-radius: 100px;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal2) 100%);
+  color: #fff; border: none; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(26,107,99,.30);
+  transition: all .2s; display: flex; align-items: center; gap: 8px;
+}
+.btn-analyze:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(26,107,99,.38); }
+.btn-analyze:active { transform: translateY(0); }
+.btn-analyze:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.btn-analyze.cpk { background: linear-gradient(135deg, var(--amber) 0%, var(--amber2) 100%); box-shadow: 0 4px 16px rgba(181,98,30,.30); }
+.btn-analyze.cpk:hover { box-shadow: 0 6px 22px rgba(181,98,30,.38); }
+.btn-clear {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 12px 18px; border-radius: 100px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  color: var(--muted); cursor: pointer;
+  transition: all .2s;
+}
+.btn-clear:hover { border-color: var(--red4); color: var(--red); background: var(--red3); }
+
+/* LOADING */
+.loading-wrap {
+  display: none; padding: 28px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+}
+.loading-wrap.show { display: block; }
+.loading-steps { display: flex; flex-direction: column; gap: 10px; }
+.ls {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 13px; color: var(--muted);
+  transition: all .3s;
+}
+.ls.active { color: var(--teal); font-weight: 500; }
+.ls.done { color: var(--sage); }
+.ls-dot {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  background: var(--surface2); border: 2px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+}
+.ls.active .ls-dot {
+  background: var(--teal3); border-color: var(--teal2);
+  animation: pulse 1s infinite;
+}
+.ls.done .ls-dot { background: var(--sage3); border-color: var(--sage2); color: var(--sage); font-size: 12px; }
+@keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(26,107,99,.3)} 50%{box-shadow:0 0 0 5px rgba(26,107,99,0)} }
+
+/* RESULT CARD */
+.result-card {
+  display: none;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  margin-bottom: 32px;
+  animation: fadeUp .3s ease;
+}
+.result-card.show { display: block; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+.result-header {
+  padding: 24px 28px 20px;
+  background: linear-gradient(135deg, var(--teal3) 0%, var(--surface) 100%);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+}
+.result-header.cpk { background: linear-gradient(135deg, var(--amber3) 0%, var(--surface) 100%); }
+
+.score-circle {
+  width: 88px; height: 88px; flex-shrink: 0;
+  border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 5px solid var(--teal4);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.score-circle.cpk-circ { border-color: var(--amber4); }
+.score-num {
+  font-family: var(--font-head);
+  font-size: 2rem; font-weight: 700;
+  color: var(--teal); line-height: 1;
+}
+.score-num.cpk-num { color: var(--amber); }
+.score-max {
+  font-family: var(--font-mono);
+  font-size: 9px; color: var(--muted);
+}
+.result-meta {}
+.result-level {
+  font-family: var(--font-mono);
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  padding: 4px 12px; border-radius: 100px;
+  background: var(--teal); color: #fff;
+  display: inline-block; margin-bottom: 6px;
+}
+.result-level.lvl-f { background: var(--red); }
+.result-level.lvl-d { background: var(--amber); }
+.result-level.lvl-c { background: #8e6c1a; }
+.result-level.lvl-b { background: var(--teal); }
+.result-level.lvl-a { background: var(--sage); }
+.result-title {
+  font-family: var(--font-head);
+  font-size: 1.2rem; font-weight: 600;
+  color: var(--text); margin-bottom: 4px;
+}
+.result-proc {
+  font-family: var(--font-mono);
+  font-size: 10px; color: var(--muted);
+}
+
+/* CRITERIA */
+.criteria-section { padding: 22px 28px; border-bottom: 1px solid var(--border); }
+.crit-grid { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.crit-row { display: flex; flex-direction: column; gap: 5px; }
+.crit-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.crit-name {
+  font-size: 13px; font-weight: 500; color: var(--text);
+  display: flex; align-items: center; gap: 6px;
+}
+.crit-name-icon { font-size: 14px; }
+.crit-score-badge {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 100px;
+  border: 1px solid var(--border2);
+  background: var(--surface2); color: var(--text2);
+  white-space: nowrap; flex-shrink: 0;
+}
+.crit-bar-wrap { height: 7px; background: var(--surface2); border-radius: 100px; overflow: hidden; }
+.crit-bar { height: 100%; border-radius: 100px; transition: width .8s cubic-bezier(.4,0,.2,1); }
+.crit-note {
+  font-size: 11.5px; color: var(--text2); line-height: 1.5;
+  padding: 8px 10px;
+  background: var(--bg);
+  border-radius: var(--r-sm);
+  border-left: 3px solid var(--border2);
+}
+
+/* ANALYSIS */
+.analysis-section { padding: 22px 28px; border-bottom: 1px solid var(--border); }
+.analysis-text {
+  font-size: 13.5px; line-height: 1.75; color: var(--text2);
+  background: var(--bg); border-radius: var(--r);
+  padding: 16px 18px; margin-top: 12px;
+  border-left: 4px solid var(--teal2);
+}
+.analysis-text.cpk-analysis { border-left-color: var(--amber2); }
+
+/* PROS / CONS */
+.pc-section { padding: 22px 28px; border-bottom: 1px solid var(--border); }
+.pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+@media(max-width:580px){ .pc-grid { grid-template-columns: 1fr; } }
+.pc-box { border-radius: var(--r); padding: 14px 16px; }
+.pc-box.pros { background: var(--sage3); border: 1px solid var(--sage4); }
+.pc-box.cons { background: var(--red3); border: 1px solid var(--red4); }
+.pc-title {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.pros .pc-title { color: var(--sage); }
+.cons .pc-title { color: var(--red); }
+.pc-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.pc-list li {
+  font-size: 12.5px; color: var(--text); line-height: 1.45;
+  display: flex; gap: 7px; align-items: flex-start;
+}
+.pc-list li::before { flex-shrink: 0; font-weight: 700; margin-top: 1px; font-size: 11px; }
+.pros .pc-list li::before { content: '+'; color: var(--sage); }
+.cons .pc-list li::before { content: '-'; color: var(--red); }
+
+/* HISTORY */
+.history-section { margin-top: 32px; }
+.hist-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.hist-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 14px;
+  transition: all .2s;
+  box-shadow: var(--shadow-sm);
+}
+.hist-item:hover { border-color: var(--teal4); transform: translateX(3px); }
+.hist-score {
+  font-family: var(--font-head);
+  font-size: 1.3rem; min-width: 42px;
+  text-align: center; flex-shrink: 0;
+}
+.hist-info { flex: 1; min-width: 0; }
+.hist-proc {
+  font-family: var(--font-mono);
+  font-size: 10px; color: var(--muted); display: block;
+}
+.hist-summary { font-size: 12px; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hist-time { font-family: var(--font-mono); font-size: 10px; color: var(--muted); flex-shrink: 0; }
+.hist-empty {
+  font-size: 13px; color: var(--muted);
+  font-style: italic; text-align: center;
+  padding: 20px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 28px 0 8px;
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+footer strong { color: var(--teal); }
+
+/* SCORE COLORS */
+.score-high { color: var(--sage) !important; border-color: var(--sage4) !important; }
+.score-mid  { color: var(--teal) !important; border-color: var(--teal4) !important; }
+.score-low  { color: var(--amber) !important; border-color: var(--amber4) !important; }
+.score-fail { color: var(--red) !important; border-color: var(--red4) !important; }
+
+.bar-high { background: linear-gradient(90deg, var(--sage2), var(--sage)); }
+.bar-mid  { background: linear-gradient(90deg, var(--teal2), var(--teal)); }
+.bar-low  { background: linear-gradient(90deg, var(--amber2), var(--amber)); }
+.bar-fail { background: linear-gradient(90deg, var(--red2), var(--red)); }
+
+@media(max-width:600px){
+  .switcher-wrap { grid-template-columns: 1fr; }
+  .result-header { flex-direction: column; align-items: flex-start; }
+}
+/* ── STRUCTURE TABS ── */
+.struct-tabs-wrap {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.struct-tabs-header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.struct-tabs-title {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: .8px; text-transform: uppercase;
+  color: var(--muted);
+}
+.proc-badge {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 1px;
+  padding: 3px 10px; border-radius: 100px;
+  background: var(--teal); color: #fff;
+  transition: background .2s;
+}
+.proc-badge.cpk { background: var(--amber); }
+
+.struct-tabs {
+  display: flex; flex-wrap: wrap;
+  padding: 10px 12px; gap: 6px;
+}
+.stab {
+  font-family: var(--font-mono);
+  font-size: 10.5px; font-weight: 600;
+  padding: 7px 13px; border-radius: var(--r-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface2);
+  color: var(--text2);
+  cursor: pointer;
+  transition: all .15s;
+  display: flex; align-items: center; gap: 5px;
+  white-space: nowrap;
+  position: relative;
+}
+.stab:hover { border-color: var(--teal2); background: var(--teal3); color: var(--teal); }
+.stab.gpk-active { background: var(--teal); border-color: var(--teal); color: #fff; }
+.stab.cpk-active { background: var(--amber); border-color: var(--amber); color: #fff; }
+.stab.done::after {
+  content: '✓';
+  position: absolute; top: -5px; right: -5px;
+  width: 14px; height: 14px;
+  background: var(--sage); color: #fff;
+  border-radius: 50%; font-size: 8px;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 14px; text-align: center;
+}
+.stab-num {
+  width: 16px; height: 16px;
+  background: var(--border2); border-radius: 50%;
+  font-size: 9px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: background .15s;
+  color: var(--text2);
+}
+.stab.gpk-active .stab-num { background: rgba(255,255,255,.3); color: #fff; }
+.stab.cpk-active .stab-num { background: rgba(255,255,255,.3); color: #fff; }
+.stab:hover .stab-num { background: var(--teal4); color: var(--teal); }
+.stab.mandatory .stab-num { background: var(--red3); color: var(--red); border: 1px solid var(--red4); }
+.stab.mandatory { border-color: var(--red4); }
+.stab.mandatory:hover { border-color: var(--red2); background: var(--red3); color: var(--red); }
+.stab.mandatory:hover .stab-num { background: var(--red); color: #fff; }
+.stab.mandatory.gpk-active .stab-num,
+.stab.mandatory.cpk-active .stab-num { background: rgba(255,255,255,.3); color: #fff; }
+.stab.mandatory.gpk-active { background: var(--red); border-color: var(--red); }
+.stab.mandatory.cpk-active { background: var(--red); border-color: var(--red); }
+
+.stab-legend {
+  padding: 6px 14px 10px;
+  font-size: 10.5px; color: var(--muted);
+  border-top: 1px dashed var(--border);
+}
+.stab-legend span { color: var(--red); font-weight: 600; }
+
+/* ── INPUT ── */
+.input-wrap {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: border-color .2s;
+  margin-bottom: 20px;
+}
+.input-wrap:focus-within { border-color: var(--teal2); box-shadow: 0 0 0 4px var(--teal3), var(--shadow); }
+.input-wrap.cpk:focus-within { border-color: var(--amber2); box-shadow: 0 0 0 4px var(--amber3), var(--shadow); }
+
+.input-meta-bar {
+  padding: 8px 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.char-count { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+.char-count span { color: var(--teal); font-weight: 600; }
+.btn-clear-sm {
+  font-family: var(--font-mono);
+  font-size: 9.5px; font-weight: 600;
+  letter-spacing: .8px; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 100px;
+  background: transparent; border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer; transition: all .15s;
+}
+.btn-clear-sm:hover { border-color: var(--red4); color: var(--red); background: var(--red3); }
+
+#claimField {
+  width: 100%; min-height: 340px;
+  padding: 18px 20px;
+  border: none; outline: none;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.85;
+  color: var(--text); resize: vertical;
+}
+#claimField::placeholder { color: var(--muted2); font-style: italic; font-size: 12px; }
+
+/* ── ETALON ── */
+.etalon-section {
+  padding: 22px 28px;
+  border-top: 2.5px solid var(--sage4);
+  background: linear-gradient(180deg, var(--sage3) 0%, var(--surface) 60%);
+}
+.etalon-top {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  margin-bottom: 14px; flex-wrap: wrap;
+}
+.etalon-sub {
+  font-size: 12.5px; color: var(--text2); margin-top: 3px; font-style: italic;
+}
+.btn-copy-etalon {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 8px 16px; border-radius: 100px;
+  background: var(--sage3); border: 1.5px solid var(--sage4);
+  color: var(--sage); cursor: pointer; transition: all .2s;
+  display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+}
+.btn-copy-etalon:hover { background: var(--sage); color: #fff; border-color: var(--sage); }
+.btn-copy-etalon.copied { background: var(--sage); color: #fff; }
+
+.etalon-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border2);
+  border-radius: var(--r);
+  padding: 20px 22px;
+  font-family: var(--font-mono);
+  font-size: 11.5px; line-height: 1.9;
+  color: var(--text);
+  white-space: pre-wrap; word-break: break-word;
+  max-height: 600px; overflow-y: auto;
+  box-shadow: inset 0 2px 8px rgba(26,107,99,.04);
+}
+.etalon-box::-webkit-scrollbar { width: 5px; }
+.etalon-box::-webkit-scrollbar-track { background: var(--surface2); }
+.etalon-box::-webkit-scrollbar-thumb { background: var(--teal4); border-radius: 3px; }
+
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="brand-icon">⚖️</div>
+      <div class="brand-text">
+        <div class="brand-title">Тренажер <em>позовних заяв</em></div>
+        <div class="brand-sub">ГПК · ЦПК України · 2025-2026</div>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="meta-pill" id="pillAttempts">0 спроб</span>
+      <span class="meta-pill" id="pillBest">Рекорд: -</span>
+      <span class="meta-pill active" id="pillProc">ГПК</span>
+    </div>
+  </div>
+</header>
+
+<!-- PROCESS SWITCHER -->
+<div class="switcher-wrap">
+  <button class="sw-btn active-gpk" id="btnGPK" onclick="setProc('gpk')">
+    <span class="sw-name">Господарський процес</span>
+    <span class="sw-code">ГПК України</span>
+    <span class="sw-hint">Спори між суб'єктами господарювання. Судовий збір 1,5%.</span>
+  </button>
+  <button class="sw-btn" id="btnCPK" onclick="setProc('cpk')">
+    <span class="sw-name">Цивільний процес</span>
+    <span class="sw-code">ЦПК України</span>
+    <span class="sw-hint">Спори за участю фізичних осіб. Судовий збір 1%.</span>
+  </button>
+</div>
+
+<!-- TIPS -->
+<div class="tips-row">
+  <button class="tips-toggle" id="tipsBtn" onclick="toggleTips()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/>
+    </svg>
+    Методичні підказки
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M6 9l6 6 6-6"/>
+    </svg>
+  </button>
+  <span class="tips-hint">Структура · Норми права · Обов'язкові блоки · Помилки</span>
+</div>
+
+<div class="tips-panel" id="tipsPanel">
+  <div class="tips-stripe"></div>
+  <div class="tips-body">
+    <div class="tips-tabs">
+      <button class="tt active" onclick="tipTab(0,this)">Структура</button>
+      <button class="tt" onclick="tipTab(1,this)">ГПК: особливості</button>
+      <button class="tt" onclick="tipTab(2,this)">ЦПК: особливості</button>
+      <button class="tt" onclick="tipTab(3,this)">Норми права</button>
+      <button class="tt" onclick="tipTab(4,this)">Судовий збір</button>
+      <button class="tt" onclick="tipTab(5,this)">Типові помилки</button>
+    </div>
+
+    <!-- TAB 0: СТРУКТУРА -->
+    <div class="tpane active" id="tp0">
+      <div class="tip-grid">
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num">1</span>Найменування суду</div>
+          <div class="tip-body"><strong>Обов'язково повне найменування</strong>
+          ГПК: Господарський суд [назва] області / міста. ЦПК: [назва] районний (міський) суд. Правильно визначте підсудність перед подачею.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num">2</span>Реквізити сторін</div>
+          <div class="tip-body"><strong>ГПК: ЄДРПОУ обов'язковий</strong>
+          ЦПК: РНОКПП фізосіб. Повна назва/ПІБ, адреса, тел., e-mail. Адвокат: номер свідоцтва.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num">3</span>Ціна позову та збір</div>
+          <div class="tip-body"><strong>Для всіх майнових вимог - обов'язково</strong>
+          Детальний розрахунок у тексті або додатку. ГПК: 1,5%. ЦПК: 1% (фізособи) або 1,5% (юрособи). Немайнові - окремий збір (1 прожитковий мінімум).</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num">4</span>Виклад обставин</div>
+          <div class="tip-body"><strong>Хронологічно та конкретно</strong>
+          Дати, номери документів, суми, терміни. Кожне твердження - з посиланням на доказ. Уникайте загальних фраз.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num">5</span>Правове обгрунтування</div>
+          <div class="tip-body"><strong>Конкретні статті, прив'язані до обставин</strong>
+          Не просто перелік норм наприкінці. Кожна обставина - окрема стаття. ЦКУ, ЦПК/ГПК, спецзакони.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num">6</span>Позовні вимоги</div>
+          <div class="tip-body"><strong>"Прошу суд:" - чітко і конкретно</strong>
+          Кожна вимога - окремий пункт. "Стягнути... грн", "Визнати... недійсним", "Зобов'язати...". Жодних загальних прохань.</div>
+        </div>
+        <div class="tip-card" style="border-color:var(--red4);background:var(--red3)">
+          <div class="tip-card-title" style="color:var(--red)"><span class="num red">7</span>Докази, що не подаються <span class="must-tag">обов'язково</span></div>
+          <div class="tip-body"><strong>п. 9 ч. 3 ст. 162 ГПК / п. 8 ч. 3 ст. 175 ЦПК</strong>
+          Перелічити докази, яких немає у позивача, вказати: де вони, причину неможливості подати та спосіб отримання (клопотання про витребування).</div>
+        </div>
+        <div class="tip-card" style="border-color:var(--red4);background:var(--red3)">
+          <div class="tip-card-title" style="color:var(--red)"><span class="num red">8</span>Оригінали доказів <span class="must-tag">обов'язково</span></div>
+          <div class="tip-body"><strong>п. 10 ч. 3 ст. 162 ГПК / п. 9 ч. 3 ст. 175 ЦПК</strong>
+          Підтвердити, що позивач (або інша особа) має оригінали письмових та електронних доказів, копії яких додано до заяви.</div>
+        </div>
+        <div class="tip-card" style="border-color:var(--red4);background:var(--red3)">
+          <div class="tip-card-title" style="color:var(--red)"><span class="num red">9</span>Розрахунок судових витрат <span class="must-tag">обов'язково</span></div>
+          <div class="tip-body"><strong>п. 11 ч. 3 ст. 162 ГПК / п. 10 ч. 3 ст. 175 ЦПК</strong>
+          Попередній (орієнтовний) розрахунок УСІХ судових витрат: понесених (збір, гонорар) та очікуваних (засідання, експертизи тощо).</div>
+        </div>
+        <div class="tip-card" style="border-color:var(--red4);background:var(--red3)">
+          <div class="tip-card-title" style="color:var(--red)"><span class="num red">10</span>Немає іншого позову <span class="must-tag">обов'язково</span></div>
+          <div class="tip-body"><strong>п. 12 ч. 3 ст. 162 ГПК / п. 11 ч. 3 ст. 175 ЦПК</strong>
+          Пряме підтвердження позивача: до цього ж відповідача не подавалося іншого позову з тим самим предметом та з тих самих підстав.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num">11</span>Додатки та підпис</div>
+          <div class="tip-body"><strong>Нумерований перелік з кількістю аркушів</strong>
+          Для кожного документа - оригінал чи копія. Підпис позивача або адвоката (номер свідоцтва). Дата.</div>
+        </div>
+      </div>
+      <div class="tip-warn">
+        <strong>⚠ Пп. 7-10 - нові обов'язкові елементи!</strong>
+        Відсутність будь-якого з цих чотирьох елементів є підставою для залишення позовної заяви без руху (ст. 174 ГПК / ст. 185 ЦПК). Всі чотири мають бути у кожній заяві без винятку.
+      </div>
+    </div>
+
+    <!-- TAB 1: ГПК -->
+    <div class="tpane" id="tp1">
+      <div class="tip-grid">
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num">→</span>Підсудність (ст. 27-30 ГПК)</div>
+          <div class="tip-body"><strong>За місцезнаходженням відповідача</strong>
+          Виключна підсудність: нерухомість - за місцем її знаходження; банкрутство - за місцем реєстрації боржника.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num">→</span>Сторони спору</div>
+          <div class="tip-body"><strong>Юридичні особи та ФОП</strong>
+          ЄДРПОУ для юросіб обов'язковий. ФОП - РНОКПП. Перевірте в ЄДР актуальний стан реєстрації відповідача до подачі позову.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num">→</span>Позовна давність</div>
+          <div class="tip-body"><strong>Загальний строк - 3 роки (ст. 257 ЦКУ)</strong>
+          Неустойка - 1 рік (ст. 258 ЦКУ). Корпоративні спори про рішення зборів - 3 місяці з дня, коли особа дізналась.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num">→</span>Забезпечення позову</div>
+          <div class="tip-body"><strong>Одночасно з позовом або під час розгляду</strong>
+          Ст. 136-144 ГПК: арешт майна, заборона вчиняти дії, зупинення реєстраційних дій. Внести заставу або надати гарантію.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num">→</span>Судові витрати</div>
+          <div class="tip-body"><strong>Стягуються з відповідача (ст. 129 ГПК)</strong>
+          Якщо позов задоволено частково - пропорційно. Витрати на правничу допомогу - розумні та підтверджені документально.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num">→</span>Важливо: ГК скасований</div>
+          <div class="tip-body" style="color:var(--red)"><strong>Господарський кодекс України втратив чинність!</strong>
+          Не посилайтесь на ст. 193, 224, 230-232 ГКУ тощо. Замість цього: ЦКУ (ст. 526, 549, 623 тощо) та спеціальні закони.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: ЦПК -->
+    <div class="tpane" id="tp2">
+      <div class="tip-grid">
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num amber">→</span>Підсудність (ст. 28-40 ЦПК)</div>
+          <div class="tip-body"><strong>За місцем проживання відповідача</strong>
+          Виключна: нерухомість - за місцем знаходження; спадщина - за місцем відкриття; шлюбні - за місцем проживання позивача (якщо малолітні діти).</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num amber">→</span>Деліктна підсудність</div>
+          <div class="tip-body"><strong>ДТП та шкода від джерела небезпеки</strong>
+          Ч. 5 ст. 28 ЦПК: за місцем завдання шкоди АБО місцем проживання відповідача - на вибір позивача.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num amber">→</span>Споживчі спори</div>
+          <div class="tip-body"><strong>Звільнення від судового збору!</strong>
+          Ч. 3 ст. 22 ЗУ "ПЗС" + ст. 5 ЗУ "Про судовий збір". Підсудність - за вибором позивача: місце проживання або місце виконання договору.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num amber">→</span>Сімейні справи</div>
+          <div class="tip-body"><strong>Презумпція спільності майна (ст. 60 СКУ)</strong>
+          Тягар спростування - на тому, хто стверджує особистий характер майна. Потрібен звіт про оцінку майна для розрахунку ціни позову.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num amber">→</span>Захист репутації юрособи</div>
+          <div class="tip-body"><strong>Ст. 277 ЦКУ - тільки для фізосіб!</strong>
+          Для юридичних осіб: ст. 94 ЦКУ (право на репутацію) + ст. 1166, 1167 ЦКУ (відшкодування шкоди). Ст. 277 на юросіб не поширюється.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num amber">→</span>Набувальна давність</div>
+          <div class="tip-body"><strong>Ст. 344 ЦКУ: нерухомість - 10 років</strong>
+          4 умови: добросовісність, відкритість, безперервність, як своє. Виключна підсудність - за місцем нерухомості (ст. 30 ЦПК).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: НОРМИ ПРАВА -->
+    <div class="tpane" id="tp3">
+      <div style="margin-bottom:16px;">
+        <div class="sec-label">Господарський процес - ключові норми ЦКУ</div>
+        <div class="norm-chips">
+          <span class="nc">ст. 526 ЦКУ - належне виконання</span>
+          <span class="nc">ст. 530 ЦКУ - строк виконання</span>
+          <span class="nc">ст. 549 ЦКУ - неустойка</span>
+          <span class="nc">ст. 610-612 ЦКУ - порушення зобов'язання</span>
+          <span class="nc">ст. 623 ЦКУ - збитки при порушенні</span>
+          <span class="nc">ст. 624 ЦКУ - залікова неустойка</span>
+          <span class="nc">ст. 625 ЦКУ - 3% річних</span>
+          <span class="nc">ст. 651 ЦКУ - розірвання договору</span>
+          <span class="nc">ст. 692-693 ЦКУ - оплата товару</span>
+          <span class="nc">ст. 853, 858 ЦКУ - підряд, гарантія</span>
+          <span class="nc">ст. 22 ЦКУ - збитки</span>
+          <span class="nc">ст. 203, 215, 216 ЦКУ - недійсність</span>
+          <span class="nc">ст. 257-258 ЦКУ - позовна давність</span>
+        </div>
+      </div>
+      <div style="margin-bottom:16px;">
+        <div class="sec-label amber">Цивільний процес - ключові норми</div>
+        <div class="norm-chips">
+          <span class="nc amber">ст. 1046-1049 ЦКУ - позика</span>
+          <span class="nc amber">ст. 1166 ЦКУ - майнова шкода</span>
+          <span class="nc amber">ст. 1167 ЦКУ - моральна шкода</span>
+          <span class="nc amber">ст. 1187 ЦКУ - джерело небезпеки</span>
+          <span class="nc amber">ст. 1195 ЦКУ - шкода здоров'ю</span>
+          <span class="nc amber">ст. 60, 70 СКУ - спільне майно</span>
+          <span class="nc amber">ст. 105, 110 СКУ - розірвання шлюбу</span>
+          <span class="nc amber">ст. 344, 392 ЦКУ - право власності</span>
+          <span class="nc amber">ст. 8, 22, 24 ЗУ ПЗС - споживачі</span>
+          <span class="nc amber">ст. 23 ЦКУ - моральна шкода</span>
+          <span class="nc amber">ст. 94 ЦКУ - репутація юрособи</span>
+        </div>
+      </div>
+      <div class="tip-warn" style="background:var(--red3);border-color:var(--red4)">
+        <strong style="color:var(--red)">⚠ ГК України скасований - не використовуйте!</strong>
+        Господарський кодекс України втратив чинність. Посилання на ст. 193, 207, 224, 230-232, 283 ГКУ та інші є грубою помилкою. Замість ГКУ використовуйте відповідні норми ЦКУ та спеціальних законів.
+      </div>
+    </div>
+
+    <!-- TAB 4: СУДОВИЙ ЗБІР -->
+    <div class="tpane" id="tp4">
+      <div class="tip-grid">
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num">⚖</span>ГПК: майнові позови</div>
+          <div class="tip-body"><strong>1,5% від ціни позову</strong>
+          Мінімум: 1 прожитковий мінімум (ПМ). Немайнові вимоги - 1 ПМ окремо. Апеляція - 110% від першої інстанції.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num amber">⚖</span>ЦПК: фізичні особи</div>
+          <div class="tip-body"><strong>1% від ціни позову</strong>
+          Мінімум: 0,4 ПМ. Максимум: 5 ПМ. Немайнові - 0,4 ПМ. Юридичні особи у ЦПК - 1,5%, мін. 1 ПМ, макс. 10 ПМ.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num sage">✓</span>Звільнення від збору</div>
+          <div class="tip-body"><strong>Ст. 5 ЗУ "Про судовий збір"</strong>
+          Споживачі (ЗУ "ПЗС"). Стягнення аліментів. Трудові спори. Особи з інвалідністю I-II груп. Пенсіонери (деякі категорії).</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-card-title"><span class="num">!</span>Ціна позову (ст. 163 ГПК / ст. 177 ЦПК)</div>
+          <div class="tip-body"><strong>Борг + проценти + пеня + штраф + збитки</strong>
+          Моральна шкода в ціну позову не включається - окремий збір. Прожитковий мінімум 2025: 3 028 грн.</div>
+        </div>
+      </div>
+      <div class="tip-warn">
+        <strong>⚠ Неправильний судовий збір = заява без руху</strong>
+        Перевіряйте актуальний розмір прожиткового мінімуму на сайті Мінсоцполітики. Помилка у розрахунку судового збору є підставою для залишення заяви без руху (ст. 174 ГПК / ст. 185 ЦПК). Квитанція обов'язково додається.
+      </div>
+    </div>
+
+    <!-- TAB 5: ПОМИЛКИ -->
+    <div class="tpane" id="tp5">
+      <div class="tip-grid">
+        <div class="tip-card" style="border-color:var(--red4);background:var(--red3)">
+          <div class="tip-card-title" style="color:var(--red)"><span class="num red">✗</span>Посилання на скасований ГКУ</div>
+          <div class="tip-body">Господарський кодекс скасовано. Використання норм ГКУ - груба помилка. Замінюйте на норми ЦКУ та спецзаконів.</div>
+        </div>
+        <div class="tip-card" style="border-color:var(--red4);background:var(--red3)">
+          <div class="tip-card-title" style="color:var(--red)"><span class="num red">✗</span>Ст. 277 ЦКУ для юросіб</div>
+          <div class="tip-body">Ст. 277 ЦКУ поширюється тільки на фізичних осіб. Для захисту репутації юридичної особи - ст. 94 ЦКУ + ст. 1166, 1167 ЦКУ.</div>
+        </div>
+        <div class="tip-card" style="border-color:var(--red4);background:var(--red3)">
+          <div class="tip-card-title" style="color:var(--red)"><span class="num red">✗</span>Відсутність 4 обов'язкових блоків</div>
+          <div class="tip-body">Немає: доказів що не подаються / підтвердження оригіналів / розрахунку витрат / підтвердження відсутності іншого позову - залишення без руху!</div>
+        </div>
+        <div class="tip-card" style="border-color:var(--red4);background:var(--red3)">
+          <div class="tip-card-title" style="color:var(--red)"><span class="num red">✗</span>Неправильна підсудність</div>
+          <div class="tip-body">Позов подано не до того суду. Наслідок - повернення позову або передача за підсудністю. ГПК/ЦПК мають різні правила підсудності.</div>
+        </div>
+        <div class="tip-card" style="border-color:var(--amber4);background:var(--amber3)">
+          <div class="tip-card-title" style="color:var(--amber)"><span class="num amber">!</span>Нечіткі позовні вимоги</div>
+          <div class="tip-body">"Прошу захистити мої права" - не є вимогою. Потрібно конкретно: "Стягнути ... грн", "Визнати ... недійсним", "Зобов'язати ... вчинити дію".</div>
+        </div>
+        <div class="tip-card" style="border-color:var(--amber4);background:var(--amber3)">
+          <div class="tip-card-title" style="color:var(--amber)"><span class="num amber">!</span>Відсутність розрахунку</div>
+          <div class="tip-body">Пеня, 3% річних, інфляційні - мають бути розраховані з формулою. "Прошу стягнути пеню, яку розрахує суд" - неприпустимо.</div>
+        </div>
+        <div class="tip-card" style="border-color:var(--amber4);background:var(--amber3)">
+          <div class="tip-card-title" style="color:var(--amber)"><span class="num amber">!</span>Відсутність РНОКПП/ЄДРПОУ</div>
+          <div class="tip-body">ЦПК - РНОКПП фізосіб. ГПК - ЄДРПОУ юросіб. Без цих реквізитів заява залишається без руху.</div>
+        </div>
+        <div class="tip-card" style="border-color:var(--amber4);background:var(--amber3)">
+          <div class="tip-card-title" style="color:var(--amber)"><span class="num amber">!</span>Змішування процесів</div>
+          <div class="tip-body">Норми ЦПК у господарській справі або навпаки. ГПК - тільки між суб'єктами господарювання. ЦПК - за участю фізосіб.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- INPUT -->
+<div class="sec-label" id="inputLabel">02 · Складіть позовну заяву</div>
+
+<div class="struct-tabs-wrap">
+  <div class="struct-tabs-header">
+    <div class="struct-tabs-title">Натисніть розділ - шаблон вставиться у поле</div>
+    <div class="proc-badge" id="procBadge">ГПК</div>
+  </div>
+  <div class="struct-tabs" id="structTabs"></div>
+  <div class="stab-legend">Розділи <span>червоним</span> - обов'язкові за ст. 162 ГПК / ст. 175 ЦПК. Заповніть усі розділи, потім натисніть "Перевірити".</div>
+</div>
+
+<div class="input-wrap" id="inputWrap">
+  <div class="input-meta-bar">
+    <div class="char-count">Символів: <span id="charNum">0</span></div>
+    <button class="btn-clear-sm" onclick="clearField()">Очистити</button>
+  </div>
+  <textarea id="claimField"
+    placeholder="Натисніть на кнопки вище, щоб послідовно вставити шаблон кожного розділу позовної заяви. Або вставте готовий текст для перевірки."
+    oninput="onInput()"></textarea>
+</div>
+
+<div class="btn-row">
+  <button class="btn-analyze" id="btnAnalyze" onclick="analyze()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+    Перевірити заяву
+  </button>
+</div>
+
+<!-- LOADING -->
+<div class="loading-wrap" id="loadWrap">
+  <div class="loading-steps">
+    <div class="ls" id="ls0"><div class="ls-dot" id="ld0">1</div><span>Аналіз реквізитів та ідентифікаторів сторін...</span></div>
+    <div class="ls" id="ls1"><div class="ls-dot" id="ld1">2</div><span>Перевірка викладу фактичних обставин...</span></div>
+    <div class="ls" id="ls2"><div class="ls-dot" id="ld2">3</div><span>Оцінка правового обгрунтування та норм права...</span></div>
+    <div class="ls" id="ls3"><div class="ls-dot" id="ld3">4</div><span>Перевірка позовних вимог та розрахунків...</span></div>
+    <div class="ls" id="ls4"><div class="ls-dot" id="ld4">5</div><span>Перевірка обов'язкових процесуальних блоків...</span></div>
+    <div class="ls" id="ls5"><div class="ls-dot" id="ld5">6</div><span>Формування висновку та рекомендацій...</span></div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="result-card" id="resultCard">
+
+  <div class="result-header" id="resultHeader">
+    <div class="score-circle" id="scoreCircle">
+      <div class="score-num" id="scoreNum">0</div>
+      <div class="score-max">/100</div>
+    </div>
+    <div class="result-meta">
+      <div class="result-level" id="resultLevel">-</div>
+      <div class="result-title" id="resultTitle">-</div>
+      <div class="result-proc" id="resultProc">-</div>
+    </div>
+  </div>
+
+  <div class="criteria-section">
+    <div class="sec-label">Критерії оцінювання</div>
+    <div class="crit-grid" id="critGrid"></div>
+  </div>
+
+  <div class="analysis-section">
+    <div class="sec-label">Розгорнутий аналіз</div>
+    <div class="analysis-text" id="analysisText"></div>
+  </div>
+
+  <div class="pc-section">
+    <div class="sec-label">Сильні та слабкі сторони</div>
+    <div class="pc-grid">
+      <div class="pc-box pros">
+        <div class="pc-title">Що зроблено добре</div>
+        <ul class="pc-list" id="prosList"></ul>
+      </div>
+      <div class="pc-box cons">
+        <div class="pc-title">Що потребує покращення</div>
+        <ul class="pc-list" id="consList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="etalon-section" id="etalonSection" style="display:none">
+    <div class="etalon-top">
+      <div>
+        <div class="sec-label sage">Еталонний зразок</div>
+        <div class="etalon-sub">Як мала б виглядати позовна заява на основі введеної вами фабули</div>
+      </div>
+      <button class="btn-copy-etalon" id="btnCopyEtalon" onclick="copyEtalon()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Копіювати
+      </button>
+    </div>
+    <div class="etalon-box" id="etalonBox"></div>
+  </div>
+
+</div>
+
+<!-- HISTORY -->
+<div class="history-section">
+  <div class="sec-label sage">Попередні спроби</div>
+  <div class="hist-grid" id="histGrid">
+    <div class="hist-empty">Ще немає спроб. Введіть текст позовної заяви та натисніть "Перевірити".</div>
+  </div>
+</div>
+
+<footer>
+  Тренажер позовних заяв &middot; ГПК та ЦПК України &middot; 2025-2026 &middot; Розроблено <strong>Оленою Фоновою</strong>
+</footer>
+
+</div><!-- /page -->
+
+<script>
+
+// ============================================================
+// STATE
+// ============================================================
+var curProc = 'gpk';
+var attempts = 0, best = 0;
+var histArr = [];
+var stepTimer = null;
+var doneTabs = {};
+
+// ============================================================
+// SECTION TEMPLATES
+// ============================================================
+var SECTIONS = {
+  gpk: [
+    { id:'g1', num:1, label:'Суд та реквізити', mandatory:false, text:
+'ГОСПОДАРСЬКИЙ СУД _________________ ОБЛАСТІ\n\nПОЗИВАЧ:    [Повна назва юридичної особи]\n            [Адреса: індекс, місто, вулиця, будинок, офіс]\n            Код ЄДРПОУ: __________\n            тел.: ______________, e-mail: ______________\n            Представник: адвокат [ПІБ]\n            Свідоцтво адвоката України № __________\n\nВІДПОВІДАЧ: [Повна назва юридичної особи]\n            [Адреса]\n            Код ЄДРПОУ: __________\n\n'},
+    { id:'g2', num:2, label:'Ціна позову та збір', mandatory:false, text:
+'ЦІНА ПОЗОВУ: __________ грн\nСУДОВИЙ ЗБІР: __________ грн (1,5% від ціни позову)\n\n'},
+    { id:'g3', num:3, label:'Назва заяви', mandatory:false, text:
+'ПОЗОВНА ЗАЯВА\nпро [стягнення заборгованості / визнання договору недійсним / відшкодування збитків]\n\n'},
+    { id:'g4', num:4, label:'I. Обставини справи', mandatory:false, text:
+'I. ФАКТИЧНІ ОБСТАВИНИ СПРАВИ\n\n[Дата] між [Позивач] та [Відповідач] укладено [вид договору] № [номер] (далі - Договір), відповідно до якого [суть зобов\'язання].\n\n[Дата] Позивач виконав свої зобов\'язання в повному обсязі: [опис виконання, посилання на документ].\n\nВідповідно до п. [_] Договору Відповідач зобов\'язаний був [опис зобов\'язання] у строк до [дата]. Проте Відповідач своє зобов\'язання не виконав: [опис порушення].\n\n'},
+    { id:'g5', num:5, label:'II. Розрахунок вимог', mandatory:false, text:
+'II. РОЗРАХУНОК ПОЗОВНИХ ВИМОГ\n\n1. Основна заборгованість: __________ грн.\n\n2. Пеня (п. [_] Договору - [_]% на день):\n   Період: з [дата] по [дата] = [кількість] днів.\n   [сума] × [%]% × [дні] = __________ грн.\n\n3. [Інші вимоги]: __________ грн.\n\nЗагальна ціна позову: __________ грн.\n\n'},
+    { id:'g6', num:6, label:'III. Правове обгрунтування', mandatory:false, text:
+'III. ПРАВОВЕ ОБГРУНТУВАННЯ\n\nВідповідно до ст. 526 ЦКУ зобов\'язання має виконуватися належним чином відповідно до умов договору. Ст. 530 ЦКУ: якщо встановлено строк виконання - зобов\'язання підлягає виконанню у цей строк.\n\n[Додаткові норми: ст. 549 ЦКУ (неустойка), ст. 625 ЦКУ (3% річних), ст. 22 ЦКУ (збитки) тощо.]\n\nВідповідно до ст. 129 ГПК судові витрати стягуються з відповідача у разі задоволення позову.\n\n'},
+    { id:'g7', num:7, label:'IV. Докази не подаються', mandatory:true, text:
+'IV. ВІДОМОСТІ ПРО ДОКАЗИ, ЯКІ НЕ МОЖУТЬ БУТИ ПОДАНІ РАЗОМ ІЗ ЗАЯВОЮ\n(п. 9 ч. 3 ст. 162 ГПК України)\n\nУсі наявні у Позивача докази додаються до цієї заяви.\n[АБО: Позивач не може подати такі докази: - [назва документа] - знаходиться у [відповідача / держоргані], буде заявлено клопотання про витребування за ст. 91 ГПК.]\n\n'},
+    { id:'g8', num:8, label:'V. Оригінали доказів', mandatory:true, text:
+'V. ВІДОМОСТІ ПРО НАЯВНІСТЬ ОРИГІНАЛІВ ДОКАЗІВ\n(п. 10 ч. 3 ст. 162 ГПК України)\n\nПозивач підтверджує, що оригінали всіх письмових та електронних доказів, копії яких додані до цієї позовної заяви, а саме: [перелік документів] - зберігаються у [Позивача / назва особи] та будуть надані на першу вимогу суду.\n\n'},
+    { id:'g9', num:9, label:'VI. Судові витрати', mandatory:true, text:
+'VI. ПОПЕРЕДНІЙ РОЗРАХУНОК СУДОВИХ ВИТРАТ\n(п. 11 ч. 3 ст. 162 ГПК України)\n\nПозивач поніс та очікує понести такі судові витрати:\n- судовий збір (сплачено): __________ грн;\n- витрати на правничу допомогу: __________ грн (сплачено);\n- очікувані витрати на участь у засіданнях: орієнтовно __________ грн.\n\nРазом понесено: __________ грн.\nЗагалом очікується: до __________ грн.\n\n'},
+    { id:'g10', num:10, label:'VII. Немає іншого позову', mandatory:true, text:
+'VII. ПІДТВЕРДЖЕННЯ ВІДСУТНОСТІ ІНШОГО ПОЗОВУ\n(п. 12 ч. 3 ст. 162 ГПК України)\n\nПозивач - [назва позивача] - підтверджує, що до [назва відповідача] не подавалося іншого позову (позовів) з тим самим предметом та з тих самих підстав, що й цей позов.\n\n'},
+    { id:'g11', num:11, label:'ПРОШУ СУД', mandatory:false, text:
+'ПРОШУ СУД:\n\n1. Стягнути з [назва відповідача] (ЄДРПОУ __________) на користь [назва позивача] (ЄДРПОУ __________) [опис вимоги] у розмірі __________ грн.\n2. Стягнути [пеню / штраф / інше] у розмірі __________ грн.\n3. Стягнути судові витрати.\n\n'},
+    { id:'g12', num:12, label:'Додатки та підпис', mandatory:false, text:
+'ДОДАТКИ:\n1. [Назва документа] - [кількість] арк., оригінал у Позивача.\n2. [Назва документа] - [кількість] арк., оригінал у Позивача.\n3. Квитанція про сплату судового збору - 1 арк., оригінал у Позивача.\n4. Договір про правничу допомогу - [кількість] арк.\n\n«__» __________ 20__ року\n\nАдвокат                    _________________ [ПІБ]\n                            Свідоцтво № __________'}
+  ],
+  cpk: [
+    { id:'c1', num:1, label:'Суд та реквізити', mandatory:false, text:
+'[НАЗВА] РАЙОННИЙ СУД МІСТА [МІСТО]\n\nПОЗИВАЧ:    [ПІБ повністю]\n            Адреса: [індекс, місто, вулиця, будинок, квартира]\n            РНОКПП: __________\n            тел.: ______________\n            [Представник: адвокат [ПІБ], свідоцтво № __________]\n\nВІДПОВІДАЧ: [ПІБ або назва юридичної особи]\n            Адреса: [адреса]\n            РНОКПП: __________ [або ЄДРПОУ для юросіб]\n\n'},
+    { id:'c2', num:2, label:'Ціна позову та збір', mandatory:false, text:
+'ЦІНА ПОЗОВУ: __________ грн\nСУДОВИЙ ЗБІР: __________ грн (1% від ціни позову)\n[або: СУДОВИЙ ЗБІР: 0 грн - звільнений(а) за ч. 3 ст. 22 ЗУ "Про захист прав споживачів"]\n\n'},
+    { id:'c3', num:3, label:'Назва заяви', mandatory:false, text:
+'ПОЗОВНА ЗАЯВА\nпро [стягнення боргу / відшкодування шкоди / захист прав споживача / розірвання шлюбу]\n\n'},
+    { id:'c4', num:4, label:'I. Обставини справи', mandatory:false, text:
+'I. ФАКТИЧНІ ОБСТАВИНИ СПРАВИ\n\n[Опишіть хронологічно: коли виникло зобов\'язання, що відбулось, як порушено права позивача. Конкретні дати, суми, номери документів.]\n\n'},
+    { id:'c5', num:5, label:'II. Розрахунок вимог', mandatory:false, text:
+'II. РОЗРАХУНОК ПОЗОВНИХ ВИМОГ\n\n1. Основна вимога: __________ грн.\n2. 3% річних (ч. 2 ст. 625 ЦКУ):\n   __________ × 3% / 365 × [кількість днів] = __________ грн.\n3. [Моральна шкода: __________ грн.]\n\nЗагальна ціна позову: __________ грн.\n\n'},
+    { id:'c6', num:6, label:'III. Правове обгрунтування', mandatory:false, text:
+'III. ПРАВОВЕ ОБГРУНТУВАННЯ\n\n[Вкажіть конкретні статті ЦКУ / СКУ / спецзаконів, прив\'язавши кожну до конкретної обставини.]\n\nНаприклад:\n- Ст. 1046 ЦКУ - підстава виникнення зобов\'язання (договір позики).\n- Ст. 1049 ЦКУ - обов\'язок повернути суму позики у встановлений строк.\n- Ч. 2 ст. 625 ЦКУ - право на 3% річних за прострочення.\n- Ст. 141 ЦПК - відшкодування витрат на правничу допомогу.\n\n'},
+    { id:'c7', num:7, label:'IV. Докази не подаються', mandatory:true, text:
+'IV. ВІДОМОСТІ ПРО ДОКАЗИ, ЯКІ НЕ МОЖУТЬ БУТИ ПОДАНІ РАЗОМ ІЗ ЗАЯВОЮ\n(п. 8 ч. 3 ст. 175 ЦПК України)\n\nУсі наявні у Позивача докази додаються до цієї заяви.\n[АБО: Позивач не може подати такі докази: - [назва] - знаходиться у [відповідача], буде заявлено клопотання за ст. 84 ЦПК.]\n\n'},
+    { id:'c8', num:8, label:'V. Оригінали доказів', mandatory:true, text:
+'V. ВІДОМОСТІ ПРО НАЯВНІСТЬ ОРИГІНАЛІВ ДОКАЗІВ\n(п. 9 ч. 3 ст. 175 ЦПК України)\n\nПозивач підтверджує, що оригінали всіх письмових та електронних доказів, копії яких додані до цієї позовної заяви, а саме: [перелік документів] - зберігаються у [Позивача / ПІБ] та будуть надані на першу вимогу суду.\n\n'},
+    { id:'c9', num:9, label:'VI. Судові витрати', mandatory:true, text:
+'VI. ПОПЕРЕДНІЙ РОЗРАХУНОК СУДОВИХ ВИТРАТ\n(п. 10 ч. 3 ст. 175 ЦПК України)\n\nПозивач поніс та очікує понести такі судові витрати:\n- судовий збір (сплачено): __________ грн;\n- витрати на правничу допомогу: __________ грн (сплачено);\n- очікувані витрати на участь у засіданнях: орієнтовно __________ грн.\n\nРазом понесено: __________ грн.\nЗагалом очікується: до __________ грн.\n\n'},
+    { id:'c10', num:10, label:'VII. Немає іншого позову', mandatory:true, text:
+'VII. ПІДТВЕРДЖЕННЯ ВІДСУТНОСТІ ІНШОГО ПОЗОВУ\n(п. 11 ч. 3 ст. 175 ЦПК України)\n\nПозивач - [ПІБ] - підтверджує, що до [ПІБ / назва відповідача] не подавалося іншого позову (позовів) з тим самим предметом та з тих самих підстав, що й цей позов.\n\n'},
+    { id:'c11', num:11, label:'ПРОШУ СУД', mandatory:false, text:
+'ПРОШУ СУД:\n\n1. Стягнути з [ПІБ відповідача] на користь [ПІБ позивача] [опис вимоги] у розмірі __________ грн.\n2. [Додаткові вимоги - пеня, моральна шкода, витрати тощо.]\n3. Стягнути судові витрати.\n\n'},
+    { id:'c12', num:12, label:'Додатки та підпис', mandatory:false, text:
+'ДОДАТКИ:\n1. [Назва документа] - [кількість] арк., оригінал у Позивача.\n2. [Назва документа] - [кількість] арк., оригінал у Позивача.\n3. Квитанція про сплату судового збору - 1 арк., оригінал у Позивача.\n\n«__» __________ 20__ року\n\nПозивач                   _________________ [ПІБ]'}
+  ]
+};
+
+// ============================================================
+// ETALON BUILDER
+// ============================================================
+function buildEtalon(text, proc) {
+  var isCPK = proc === 'cpk';
+  var p = text.toLowerCase();
+
+  var isLoan     = /позика|позику|позичив|розписка/i.test(text);
+  var isDTI      = /дтп|аварія|зіткнення|автомобіль.*пошкодж/i.test(text);
+  var isConsumer = /споживач|товар|неякісн|гарантія|повернення.*товар/i.test(text);
+  var isDivorce  = /шлюб|розлучен|поділ майна|подружж/i.test(text);
+  var isLease    = /оренда|орендар|орендодавець/i.test(text);
+
+  var courtLine   = isCPK ? '[НАЗВА] РАЙОННИЙ СУД [МІСТА]' : 'ГОСПОДАРСЬКИЙ СУД _________________ ОБЛАСТІ';
+  var idLine1     = isCPK ? 'РНОКПП: __________' : 'Код ЄДРПОУ: __________';
+  var idLine2     = isCPK ? 'РНОКПП: __________' : 'Код ЄДРПОУ: __________';
+  var feeRate     = isCPK ? '1%' : '1,5%';
+  var norm9       = isCPK ? 'п. 8 ч. 3 ст. 175 ЦПК' : 'п. 9 ч. 3 ст. 162 ГПК';
+  var norm10      = isCPK ? 'п. 9 ч. 3 ст. 175 ЦПК' : 'п. 10 ч. 3 ст. 162 ГПК';
+  var norm11      = isCPK ? 'п. 10 ч. 3 ст. 175 ЦПК' : 'п. 11 ч. 3 ст. 162 ГПК';
+  var norm12      = isCPK ? 'п. 11 ч. 3 ст. 175 ЦПК' : 'п. 12 ч. 3 ст. 162 ГПК';
+  var vitreb      = isCPK ? 'ст. 84 ЦПК' : 'ст. 91 ГПК';
+  var costs_norm  = isCPK ? 'ст. 141 ЦПК' : 'ст. 129 ГПК';
+
+  var claimTitle, factBlock, legalBlock, demandsBlock;
+
+  if (isLoan) {
+    claimTitle = 'про стягнення суми позики, процентів та процентів за прострочення';
+    factBlock =
+      '[Дата] між Позивачем та Відповідачем укладено нотаріально посвідчений Договір позики:\n' +
+      'Позивач передав Відповідачу __________ грн строком до [дата] під [__]% річних.\n\n' +
+      'Позивач виконав зобов\'язання: кошти передано, що підтверджується підписаною розпискою.\n\n' +
+      '[Дата] настав строк повернення. Відповідач кошти не повернув.\n' +
+      '[Дата] Позивач направив рекомендованим листом вимогу. Лист вручено [дата]. Відповіді немає.';
+    legalBlock =
+      'Ст. 1046 ЦКУ: за договором позики позичальник зобов\'язується повернути суму позики.\n' +
+      'Ст. 1047 ЦКУ: договір посвідчено нотаріусом - його укладення є безспірним.\n' +
+      'Ст. 1049 ЦКУ: позичальник зобов\'язаний повернути позику у встановлений строк.\n' +
+      'Ст. 1048 ЦКУ: право на проценти від суми позики згідно з договором.\n' +
+      'Ч. 2 ст. 625 ЦКУ: 3% річних за прострочення грошового зобов\'язання.\n' +
+      costs_norm + ': судові витрати стягуються з відповідача.';
+    demandsBlock =
+      '1. Стягнути суму позики - __________ грн.\n' +
+      '2. Стягнути проценти за користування позикою ([__]% річних) - __________ грн.\n' +
+      '3. Стягнути 3% річних за прострочення (ст. 625 ЦКУ) - __________ грн.\n' +
+      '4. Стягнути судові витрати.';
+  } else if (isDTI) {
+    claimTitle = 'про відшкодування майнової та моральної шкоди, завданої внаслідок ДТП';
+    factBlock =
+      '[Дата] о [час] на [адреса] сталася ДТП за участю автомобіля Позивача та автомобіля Відповідача.\n\n' +
+      'Відповідач порушив п. [__] ПДР (проїхав на заборонний сигнал / інше порушення),\n' +
+      'що підтверджується постановою [органу] від [дата] № [номер], яка набрала законної сили.\n\n' +
+      'Майнова шкода: вартість відновлювального ремонту - __________ грн (висновок експерта № [__] від [дата]).\n' +
+      'Шкода здоров\'ю: [опис травм], листок непрацездатності [__] днів, втрачений заробіток - __________ грн.\n' +
+      'Моральна шкода: __________ грн.';
+    legalBlock =
+      'Ст. 1166 ЦКУ: майнова шкода, завдана неправомірними діями, відшкодовується в повному обсязі. Вина підтверджена постановою.\n' +
+      'Ст. 1187 ЦКУ: шкода від джерела підвищеної небезпеки (ТЗ) відшкодовується особою, яка ним володіє.\n' +
+      'Ст. 1195 ЦКУ: відшкодування заробітку, втраченого внаслідок ушкодження здоров\'я.\n' +
+      'Ст. 23, 1167 ЦКУ: моральна шкода відшкодовується незалежно від майнової.\n' +
+      'Підсудність: ч. 5 ст. 28 ЦПК - за місцем завдання шкоди або проживання відповідача.';
+    demandsBlock =
+      '1. Стягнути вартість відновлювального ремонту автомобіля - __________ грн.\n' +
+      '2. Стягнути суму втраченого заробітку - __________ грн.\n' +
+      '3. Стягнути відшкодування моральної шкоди - __________ грн.\n' +
+      '4. Стягнути судові витрати.';
+  } else if (isConsumer) {
+    claimTitle = 'про захист прав споживача, повернення коштів за товар неналежної якості, стягнення пені, штрафу та моральної шкоди';
+    factBlock =
+      '[Дата] Позивач придбав(ла) у [назва продавця] товар - [найменування] вартістю __________ грн\n' +
+      '(фіскальний чек № [__]).\n\n' +
+      '[Дата] виявлено виробничий дефект: [опис]. Акт сервісного центру від [дата] підтверджує:\n' +
+      'дефект носить виробничий характер.\n\n' +
+      '[Дата] пред\'явлено претензію з вимогою повернути кошти. [Дата] Відповідач відмовив,\n' +
+      'запропонувавши лише ремонт. Відповідно до ч. 11 ст. 8 ЗУ "ПЗС" споживач не зобов\'язаний\n' +
+      'погоджуватись на ремонт.';
+    legalBlock =
+      'Ч. 1 ст. 8 ЗУ "ПЗС": споживач має право вимагати повернення коштів у гарантійний строк.\n' +
+      'Ч. 5 ст. 10 ЗУ "ПЗС": пеня 1% від вартості товару за кожен день прострочення вимоги.\n' +
+      'Ч. 1 ст. 24 ЗУ "ПЗС": штраф 25% від вартості товару за порушення прав споживача.\n' +
+      'Ст. 23 ЦКУ, ст. 4 ЗУ "ПЗС": відшкодування моральної шкоди.\n' +
+      'Звільнення від збору: ч. 3 ст. 22 ЗУ "ПЗС" + ст. 5 ЗУ "Про судовий збір".';
+    demandsBlock =
+      '1. Зобов\'язати [відповідача] повернути вартість товару - __________ грн.\n' +
+      '2. Стягнути пеню (1% × [дні] днів) - __________ грн.\n' +
+      '3. Стягнути штраф (25% від вартості) - __________ грн.\n' +
+      '4. Стягнути моральну шкоду - __________ грн.\n' +
+      '5. Стягнути витрати на правничу допомогу.';
+  } else if (isDivorce) {
+    claimTitle = 'про розірвання шлюбу та поділ спільного майна подружжя';
+    factBlock =
+      '[Дата] зареєстровано шлюб між Позивачем та Відповідачем, актовий запис № [__].\n\n' +
+      'Від шлюбу є дитина: [ПІБ, дата народження], проживає з Позивачем.\n\n' +
+      'З [місяць, рік] подружжя фактично припинило шлюбні відносини. Примирення неможливе.\n\n' +
+      'Спільне майно: 1) квартира [адреса, площа, вартість]; 2) ТЗ [марка, рік, вартість].\n' +
+      'Обидва об\'єкти придбані у шлюбі за спільні кошти.';
+    legalBlock =
+      'Ст. 105 СКУ: шлюб розривається судом, якщо подальше спільне життя суперечить інтересам сторін.\n' +
+      'Ст. 60 СКУ: майно, набуте у шлюбі, є спільною сумісною власністю (презумпція спільності).\n' +
+      'Ст. 70 СКУ: при поділі частки є рівними, якщо інше не встановлено договором або судом.\n' +
+      'Ст. 110 СКУ: наявність дитини старше 1 року не є перешкодою для розгляду позову.';
+    demandsBlock =
+      '1. Розірвати шлюб між [ПІБ позивача] та [ПІБ відповідача], зареєстрований [дата].\n' +
+      '2. Визнати спільним майном: [перелік об\'єктів].\n' +
+      '3. Виділити Позивачу у власність [опис частки/об\'єкта] вартістю __________ грн.\n' +
+      '4. Виділити Відповідачу у власність [опис частки/об\'єкта] вартістю __________ грн.\n' +
+      '5. Стягнути судові витрати.';
+  } else if (isLease) {
+    claimTitle = 'про стягнення заборгованості з орендної плати, пені та розірвання договору оренди';
+    factBlock =
+      '[Дата] між Позивачем (Орендодавець) та Відповідачем (Орендар) укладено Договір оренди\n' +
+      'нежитлового приміщення № [__]: [адреса], площа [__] кв. м, орендна плата __________ грн/міс.\n\n' +
+      'Приміщення передано за Актом від [дата]. Позивач виконував усі обов\'язки Орендодавця.\n\n' +
+      'З [місяць, рік] Відповідач орендну плату не сплачує. Прострочення - [кількість] міс.,\n' +
+      'загальна сума боргу - __________ грн. Претензії Відповідач ігнорує.';
+    legalBlock =
+      'Ст. 762 ЦКУ: орендар зобов\'язаний сплачувати орендну плату незалежно від результатів діяльності.\n' +
+      'Ст. 782, 784 ЦКУ: систематичне невиконання (понад 3 місяці) - підстава розірвання договору.\n' +
+      'Ст. 549 ЦКУ: неустойка (пеня) як міра відповідальності за порушення зобов\'язання.\n' +
+      'Ч. 2 ст. 625 ЦКУ: 3% річних за прострочення грошового зобов\'язання.\n' +
+      'Ст. 785 ЦКУ: у разі припинення договору орендар зобов\'язаний повернути майно.';
+    demandsBlock =
+      '1. Стягнути заборгованість з орендної плати - __________ грн.\n' +
+      '2. Стягнути пеню - __________ грн.\n' +
+      '3. Стягнути 3% річних (ст. 625 ЦКУ) - __________ грн.\n' +
+      '4. Розірвати Договір оренди № [__] від [дата].\n' +
+      '5. Зобов\'язати Відповідача звільнити приміщення та передати Позивачу.\n' +
+      '6. Стягнути судові витрати.';
+  } else {
+    claimTitle = 'про стягнення заборгованості та відшкодування збитків';
+    factBlock =
+      '[Дата] між Позивачем та Відповідачем укладено [вид договору] № [номер] на суму __________ грн.\n\n' +
+      'Позивач виконав зобов\'язання належним чином (підтверджується [документ]).\n\n' +
+      'Відповідач зобов\'язаний був [опис] до [дата], однак свого обов\'язку не виконав.\n\n' +
+      '[Дата] Позивач направив претензію. Відповіді не надійшло.';
+    legalBlock =
+      'Ст. 526 ЦКУ: зобов\'язання має виконуватися належним чином відповідно до умов договору.\n' +
+      'Ст. 530 ЦКУ: зобов\'язання підлягає виконанню у встановлений строк.\n' +
+      'Ст. 549 ЦКУ: неустойка (пеня, штраф) як міра відповідальності за порушення.\n' +
+      'Ч. 2 ст. 625 ЦКУ: 3% річних за прострочення грошового зобов\'язання.\n' +
+      costs_norm + ': судові витрати стягуються з відповідача.';
+    demandsBlock =
+      '1. Стягнути основну заборгованість - __________ грн.\n' +
+      '2. Стягнути пеню - __________ грн.\n' +
+      '3. Стягнути 3% річних (ст. 625 ЦКУ) - __________ грн.\n' +
+      '4. Стягнути судові витрати.';
+  }
+
+  return courtLine + '\n\n' +
+    'ПОЗИВАЧ:    [Повна назва / ПІБ]\n' +
+    '            [Адреса]\n' +
+    '            ' + idLine1 + '\n\n' +
+    'ВІДПОВІДАЧ: [Повна назва / ПІБ]\n' +
+    '            [Адреса]\n' +
+    '            ' + idLine2 + '\n\n' +
+    'ЦІНА ПОЗОВУ: __________ грн\n' +
+    'СУДОВИЙ ЗБІР: __________ грн (' + feeRate + ' від ціни позову)\n\n' +
+    'ПОЗОВНА ЗАЯВА\n' + claimTitle + '\n\n' +
+    'I. ФАКТИЧНІ ОБСТАВИНИ СПРАВИ\n\n' + factBlock + '\n\n' +
+    'II. РОЗРАХУНОК ПОЗОВНИХ ВИМОГ\n\n' +
+    '1. Основна вимога: __________ грн.\n' +
+    '2. Пеня / проценти: __________ грн. [формула розрахунку]\n' +
+    'Загальна ціна позову: __________ грн.\n\n' +
+    'III. ПРАВОВЕ ОБГРУНТУВАННЯ\n\n' + legalBlock + '\n\n' +
+    'IV. ВІДОМОСТІ ПРО ДОКАЗИ, ЯКІ НЕ МОЖУТЬ БУТИ ПОДАНІ РАЗОМ ІЗ ЗАЯВОЮ\n' +
+    '(' + norm9 + ')\n\n' +
+    'Усі наявні у Позивача докази додаються до заяви.\n' +
+    '[Якщо є докази у третіх осіб - зазначте які та де, вкажіть намір витребувати за ' + vitreb + '.]\n\n' +
+    'V. ВІДОМОСТІ ПРО НАЯВНІСТЬ ОРИГІНАЛІВ ДОКАЗІВ\n' +
+    '(' + norm10 + ')\n\n' +
+    'Позивач підтверджує, що оригінали всіх письмових доказів, копії яких додаються,\n' +
+    'зберігаються у Позивача та будуть надані на першу вимогу суду.\n\n' +
+    'VI. ПОПЕРЕДНІЙ РОЗРАХУНОК СУДОВИХ ВИТРАТ\n' +
+    '(' + norm11 + ')\n\n' +
+    '- Судовий збір (сплачено): __________ грн.\n' +
+    '- Гонорар адвоката (підготовка заяви): __________ грн (сплачено).\n' +
+    '- Очікувані витрати на участь у засіданнях: орієнтовно __________ грн.\n' +
+    'Разом очікується: до __________ грн.\n\n' +
+    'VII. ПІДТВЕРДЖЕННЯ ВІДСУТНОСТІ ІНШОГО ПОЗОВУ\n' +
+    '(' + norm12 + ')\n\n' +
+    'Позивач підтверджує, що до [відповідача] не подавалося іншого позову\n' +
+    'з тим самим предметом та з тих самих підстав.\n\n' +
+    'ПРОШУ СУД:\n\n' + demandsBlock + '\n\n' +
+    'ДОДАТКИ:\n' +
+    '1. [Документ] - [кількість] арк., оригінал у Позивача.\n' +
+    '2. [Документ] - [кількість] арк., оригінал у Позивача.\n' +
+    '3. Квитанція про сплату судового збору - 1 арк., оригінал у Позивача.\n\n' +
+    '«__» __________ 20__ року\n\n' +
+    '[Підпис, ПІБ, свідоцтво адвоката / підпис позивача]';
+}
+
+// ============================================================
+// INIT & PROC SWITCH
+// ============================================================
+function init() {
+  renderStructTabs();
+  renderHist();
+}
+
+function setProc(p) {
+  curProc = p;
+  doneTabs = {};
+  document.getElementById('btnGPK').className = 'sw-btn' + (p === 'gpk' ? ' active-gpk' : '');
+  document.getElementById('btnCPK').className = 'sw-btn' + (p === 'cpk' ? ' active-cpk' : '');
+  document.getElementById('pillProc').textContent = p === 'gpk' ? 'ГПК' : 'ЦПК';
+  document.getElementById('procBadge').textContent = p === 'gpk' ? 'ГПК' : 'ЦПК';
+  document.getElementById('procBadge').className = 'proc-badge' + (p === 'cpk' ? ' cpk' : '');
+  document.getElementById('inputWrap').className = 'input-wrap' + (p === 'cpk' ? ' cpk' : '');
+  document.getElementById('btnAnalyze').className = 'btn-analyze' + (p === 'cpk' ? ' cpk' : '');
+  renderStructTabs();
+}
+
+function renderStructTabs() {
+  var sections = SECTIONS[curProc];
+  var isCPK = curProc === 'cpk';
+  var html = '';
+  for (var i = 0; i < sections.length; i++) {
+    var s = sections[i];
+    var isDone = !!doneTabs[s.id];
+    var cls = 'stab';
+    if (s.mandatory) cls += ' mandatory';
+    if (isDone) cls += ' done';
+    var activeClass = isCPK ? 'cpk-active' : 'gpk-active';
+    html += '<button class="' + cls + '" id="stab_' + s.id + '" onclick="insertSection(\'' + s.id + '\')">'
+          + '<span class="stab-num">' + s.num + '</span>'
+          + s.label
+          + '</button>';
+  }
+  document.getElementById('structTabs').innerHTML = html;
+}
+
+function insertSection(id) {
+  var sections = SECTIONS[curProc];
+  var sec = null;
+  for (var i = 0; i < sections.length; i++) {
+    if (sections[i].id === id) { sec = sections[i]; break; }
+  }
+  if (!sec) return;
+
+  var ta = document.getElementById('claimField');
+  var cur = ta.value;
+  var sep = '';
+  if (cur.length > 0) {
+    sep = cur.charAt(cur.length - 1) === '\n'
+      ? (cur.length >= 2 && cur.charAt(cur.length - 2) === '\n' ? '' : '\n')
+      : '\n\n';
+  }
+  ta.value = cur + sep + sec.text;
+  ta.scrollTop = ta.scrollHeight;
+  ta.focus();
+  onInput();
+
+  doneTabs[id] = true;
+  var btn = document.getElementById('stab_' + id);
+  if (btn) {
+    var cls = 'stab';
+    if (sec.mandatory) cls += ' mandatory';
+    cls += ' done';
+    btn.className = cls;
+  }
+}
+
+function onInput() {
+  document.getElementById('charNum').textContent = document.getElementById('claimField').value.length;
+}
+
+function clearField() {
+  document.getElementById('claimField').value = '';
+  document.getElementById('charNum').textContent = '0';
+  document.getElementById('resultCard').classList.remove('show');
+  document.getElementById('loadWrap').classList.remove('show');
+  doneTabs = {};
+  renderStructTabs();
+}
+
+function copyEtalon() {
+  var txt = document.getElementById('etalonBox').textContent;
+  navigator.clipboard.writeText(txt).then(function() {
+    var btn = document.getElementById('btnCopyEtalon');
+    var orig = btn.innerHTML;
+    btn.textContent = '\u2713 Скопійовано';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.innerHTML = orig; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+function toggleTips() {
+  var btn = document.getElementById('tipsBtn');
+  var panel = document.getElementById('tipsPanel');
+  var open = panel.classList.toggle('open');
+  btn.classList.toggle('open', open);
+}
+
+function tipTab(idx, el) {
+  document.querySelectorAll('.tpane').forEach(function(p, i) {
+    p.className = 'tpane' + (i === idx ? ' active' : '');
+  });
+  document.querySelectorAll('.tt').forEach(function(b) { b.classList.remove('active'); });
+  el.classList.add('active');
+}
+
+// ============================================================
+// SCORING ENGINE
+// ============================================================
+function scoreText(text, proc) {
+  var p = text.toLowerCase();
+  var isCPK = proc === 'cpk';
+
+  // 1. РЕКВІЗИТИ (20 pts)
+  var s1 = 0, n1 = [];
+  if (isCPK) {
+    if (/районний суд|міський суд|суд міста/i.test(text)) s1 += 5;
+    else n1.push('Не вказано найменування цивільного суду.');
+    if (/рнокпп|реєстраційний номер облікової картки/i.test(p)) s1 += 4;
+    else n1.push('Відсутній РНОКПП сторін.');
+    if (/єдрпоу/i.test(p)) s1 += 2;
+  } else {
+    if (/господарський суд/i.test(text)) s1 += 5;
+    else n1.push('Не вказано найменування господарського суду.');
+    if (/єдрпоу/i.test(p)) s1 += 5;
+    else n1.push('Відсутній код ЄДРПОУ сторін - обов\'язковий для ГПК.');
+    if (/рнокпп/i.test(p)) s1 += 1;
+  }
+  if (/ціна позову/i.test(p)) s1 += 4;
+  else n1.push('Не вказано ціну позову.');
+  if (/судовий збір/i.test(p)) s1 += 3;
+  else n1.push('Не вказано розрахунок судового збору.');
+  if (/свідоцтво адвоката|ордер адвоката|підпис/i.test(p)) s1 += 2;
+  if (/додатк/i.test(p)) s1 += 1;
+  s1 = Math.min(20, s1);
+
+  // 2. ВИКЛАД ОБСТАВИН (20 pts)
+  var s2 = 0, n2 = [];
+  var dateCount = (text.match(/\d{1,2}[.\-]\d{2}[.\-]\d{4}|\d{4}\s*рок|\d{4}\s*р\./gi) || []).length;
+  if (dateCount >= 3) s2 += 6;
+  else if (dateCount >= 1) s2 += 3;
+  else n2.push('Бракує конкретних дат подій.');
+  var amtCount = (text.match(/\d[\d\s]*[,.]?\d*\s*грн|\d+\s*гривень/gi) || []).length;
+  if (amtCount >= 2) s2 += 5;
+  else if (amtCount >= 1) s2 += 2;
+  else n2.push('Бракує конкретних сум у гривнях.');
+  if (/договір\s*№|контракт\s*№|акт\s*№|накладна\s*№/i.test(text)) s2 += 4;
+  else n2.push('Бажано посилатись на конкретні номери документів.');
+  if (p.length > 600) s2 += 3;
+  else if (p.length > 300) s2 += 1;
+  else n2.push('Недостатній обсяг викладу обставин справи.');
+  if (/порушен|невиконан|відмовив|заборгованість|прострочен/i.test(p)) s2 += 2;
+  s2 = Math.min(20, s2);
+
+  // 3. ПРАВОВЕ ОБГРУНТУВАННЯ (22 pts)
+  var s3 = 0, n3 = [];
+  var ckuCount = (text.match(/ст\.\s*\d+\s*цку|ст\.\s*\d+\s*цивільного кодексу/gi) || []).length;
+  if (ckuCount >= 4) s3 += 8;
+  else if (ckuCount >= 2) s3 += 5;
+  else if (ckuCount >= 1) s3 += 2;
+  else n3.push('Відсутні посилання на статті ЦКУ.');
+  if (isCPK) {
+    if (/ст\.\s*\d+\s*цпк|цивільного процесуального/i.test(p)) s3 += 4;
+    else n3.push('Відсутні посилання на норми ЦПК України.');
+  } else {
+    if (/ст\.\s*\d+\s*гпк|господарського процесуального/i.test(p)) s3 += 4;
+    else n3.push('Відсутні посилання на норми ГПК України.');
+  }
+  if (/закон|зу\s|кодекс/i.test(p)) s3 += 3;
+  var gkuMentions = (text.match(/ст\.\s*\d+\s*гку|господарського кодексу/gi) || []).length;
+  if (gkuMentions > 0) {
+    s3 = Math.max(0, s3 - 8);
+    n3.push('КРИТИЧНА ПОМИЛКА: Господарський кодекс скасований! ' + gkuMentions + ' посилань на ГКУ. Замініть на норми ЦКУ та спецзаконів.');
+  }
+  if (isCPK && /ст\.\s*277/i.test(text) && /єдрпоу|товариств|підприємство|юридична особа/i.test(p)) {
+    s3 = Math.max(0, s3 - 5);
+    n3.push('ПОМИЛКА: ст. 277 ЦКУ - тільки для фізосіб. Для юросіб: ст. 94 ЦКУ + ст. 1166, 1167 ЦКУ.');
+  }
+  if (/ст\.\s*526|ст\.\s*530|ст\.\s*549|ст\.\s*625|ст\.\s*651/i.test(text)) s3 += 3;
+  if (/ст\.\s*1046|ст\.\s*1166|ст\.\s*1167|ст\.\s*1187|ст\.\s*344|ст\.\s*392/i.test(text)) s3 += 2;
+  s3 = Math.min(22, s3);
+
+  // 4. ПОЗОВНІ ВИМОГИ (20 pts)
+  var s4 = 0, n4 = [];
+  if (/прошу\s+суд/i.test(p)) s4 += 6;
+  else n4.push('Відсутній розділ "Прошу суд:" з позовними вимогами.');
+  if (/стягнути|визнати|зобов.язати|розірвати|скасувати|повернути|виселити/i.test(p)) s4 += 5;
+  else n4.push('Позовні вимоги не містять конкретних формулювань.');
+  if (/розрахунок|= |×/i.test(p)) s4 += 4;
+  else n4.push('Бажано навести детальний розрахунок позовних вимог.');
+  if (amtCount >= 2) s4 += 3;
+  else n4.push('Вкажіть конкретні суми у позовних вимогах.');
+  if (/додатк/i.test(p)) s4 += 2;
+  s4 = Math.min(20, s4);
+
+  // 5. ОБОВ'ЯЗКОВІ БЛОКИ (18 pts)
+  var s5 = 0, n5 = [];
+  var hasEvidBlock = /відомості про докази/i.test(text)
+    || /доказ.{0,80}(не може|не можуть|неможлив|знаходяться у|витребуван)/i.test(text)
+    || /докази.*не.{0,30}подан/i.test(text);
+  if (hasEvidBlock) s5 += 4;
+  else n5.push('Немає відомостей про докази, що не можуть бути подані (' + (isCPK ? 'п. 8 ч. 3 ст. 175 ЦПК' : 'п. 9 ч. 3 ст. 162 ГПК') + ').');
+
+  var hasOrig = /відомості про наявність оригіналів/i.test(text)
+    || /оригінал.{0,120}(зберігається|зберігаються|надан|пред.явл)/i.test(text)
+    || /(оригінали|оригінал).{0,60}(позивача|у нас|у мене)/i.test(text);
+  if (hasOrig) s5 += 5;
+  else n5.push('Немає підтвердження про наявність оригіналів доказів (' + (isCPK ? 'п. 9 ч. 3 ст. 175 ЦПК' : 'п. 10 ч. 3 ст. 162 ГПК') + ').');
+
+  var hasCosts = /попередній.{0,60}(розрахунок|витрат)|орієнтовн.{0,60}витрат|розрахунок.{0,60}судових витрат/i.test(text)
+    || /судових витрат.{0,120}(понесено|сплачено|очікується)/i.test(text);
+  if (hasCosts) s5 += 5;
+  else n5.push('Немає попереднього розрахунку судових витрат (' + (isCPK ? 'п. 10 ч. 3 ст. 175 ЦПК' : 'п. 11 ч. 3 ст. 162 ГПК') + ').');
+
+  var hasNoOther = /не подавалося.{0,60}(іншого позову|позовів)/i.test(text)
+    || /іншого позову.{0,60}(не подавалось|не подавалося|не подано)/i.test(text)
+    || /підтверджу.{0,80}(не подавав|не подавала).{0,60}позов/i.test(text);
+  if (hasNoOther) s5 += 4;
+  else n5.push('Немає підтвердження відсутності іншого позову (' + (isCPK ? 'п. 11 ч. 3 ст. 175 ЦПК' : 'п. 12 ч. 3 ст. 162 ГПК') + ').');
+  s5 = Math.min(18, s5);
+
+  var total = s1 + s2 + s3 + s4 + s5;
+  var procLabel = isCPK ? 'Цивільний процес (ЦПК)' : 'Господарський процес (ГПК)';
+  var crit3note = gkuMentions > 0 ? 'КРИТИЧНО: ' + gkuMentions + ' посилань на скасований ГКУ. ' : '';
+
+  var analysis;
+  if (total >= 85) analysis = 'Позовна заява написана на високому рівні. ' + procLabel + '. Документ містить усі необхідні реквізити, якісне правове обгрунтування та чіткі позовні вимоги. ' + crit3note;
+  else if (total >= 70) analysis = 'Позовна заява написана добре, але є окремі недоліки. ' + procLabel + '. ' + crit3note;
+  else if (total >= 50) analysis = 'Позовна заява містить суттєві недоліки. ' + procLabel + '. Необхідно доопрацювати правове обгрунтування та обов\'язкові блоки. ' + crit3note;
+  else analysis = 'Позовна заява не відповідає вимогам. ' + procLabel + '. Потрібна суттєва доробка: реквізити, норми права, всі 4 обов\'язкові блоки, чіткі вимоги. ' + crit3note;
+
+  var pros = [], cons = [];
+  if (s1 >= 15) pros.push('Реквізити заяви оформлені належним чином');
+  else cons.push('Реквізити потребують доопрацювання (' + s1 + '/20)');
+  if (s2 >= 15) pros.push('Фактичні обставини викладено детально та хронологічно');
+  else cons.push('Виклад обставин потребує деталізації (' + s2 + '/20)');
+  if (s3 >= 16 && gkuMentions === 0) pros.push('Правове обгрунтування на чинних нормах');
+  else if (gkuMentions > 0) cons.push('КРИТИЧНО: посилання на скасований ГКУ (' + gkuMentions + ' разів)');
+  else cons.push('Правове обгрунтування потребує підсилення (' + s3 + '/22)');
+  if (s4 >= 15) pros.push('Позовні вимоги сформульовано конкретно');
+  else cons.push('Позовні вимоги потребують конкретизації (' + s4 + '/20)');
+  if (s5 >= 16) pros.push('Всі 4 обов\'язкові процесуальні блоки присутні');
+  else cons.push('Відсутні обов\'язкові процесуальні блоки (' + s5 + '/18) - заява може бути залишена без руху!');
+  if (ckuCount >= 4) pros.push('Достатня кількість посилань на норми ЦКУ');
+  if (dateCount >= 3) pros.push('Конкретні дати подій добре деталізовані');
+  if (amtCount >= 3) pros.push('Суми позовних вимог чітко вказані');
+
+  return {
+    total: total,
+    criteria: [
+      { name: 'Реквізити та ідентифікатори', icon: '\uD83D\uDCCB', score: s1, max: 20, note: n1.join(' ') || 'Реквізити оформлені правильно.' },
+      { name: 'Виклад фактичних обставин',   icon: '\uD83D\uDCD6', score: s2, max: 20, note: n2.join(' ') || 'Обставини викладено достатньо.' },
+      { name: 'Правове обгрунтування',        icon: '\u2696\uFE0F', score: s3, max: 22, note: n3.join(' ') || (gkuMentions === 0 ? 'Правові норми відповідають чинному законодавству.' : '') },
+      { name: 'Позовні вимоги та розрахунки', icon: '\uD83C\uDFAF', score: s4, max: 20, note: n4.join(' ') || 'Позовні вимоги сформульовано належно.' },
+      { name: "Обов'язкові процесуальні блоки", icon: '\uD83D\uDD12', score: s5, max: 18, note: n5.join(' ') || "Всі 4 обов'язкові блоки присутні." }
+    ],
+    analysis: analysis,
+    pros: pros,
+    cons: cons,
+    proc: procLabel,
+    gkuError: gkuMentions > 0
+  };
+}
+
+function getLevel(total) {
+  if (total >= 90) return { label: '\u0412\u0456\u0434\u043C\u0456\u043D\u043D\u043E', cls: 'lvl-a', title: '\u0417\u0430\u044F\u0432\u0430 \u0432\u0456\u0434\u043F\u043E\u0432\u0456\u0434\u0430\u0454 \u0432\u0441\u0456\u043C \u0432\u0438\u043C\u043E\u0433\u0430\u043C', color: '#3a7d5a' };
+  if (total >= 75) return { label: '\u0414\u043E\u0431\u0440\u0435', cls: 'lvl-b', title: '\u0417\u0430\u044F\u0432\u0430 \u0432 \u0446\u0456\u043B\u043E\u043C\u0443 \u0432\u0456\u0434\u043F\u043E\u0432\u0456\u0434\u0430\u0454 \u0432\u0438\u043C\u043E\u0433\u0430\u043C', color: '#1a6b63' };
+  if (total >= 60) return { label: '\u0417\u0430\u0434\u043E\u0432\u0456\u043B\u044C\u043D\u043E', cls: 'lvl-c', title: '\u041F\u043E\u0442\u0440\u0435\u0431\u0443\u0454 \u0434\u043E\u043E\u043F\u0440\u0430\u0446\u044E\u0432\u0430\u043D\u043D\u044F', color: '#8e6c1a' };
+  if (total >= 40) return { label: '\u041D\u0435\u0437\u0430\u0434\u043E\u0432\u0456\u043B\u044C\u043D\u043E', cls: 'lvl-d', title: '\u0421\u0443\u0442\u0442\u0454\u0432\u0456 \u043D\u0435\u0434\u043E\u043B\u0456\u043A\u0438', color: '#b5621e' };
+  return { label: '\u041D\u0435 \u0437\u0430\u0440\u0430\u0445\u043E\u0432\u0430\u043D\u043E', cls: 'lvl-f', title: '\u041D\u0435\u043E\u0431\u0445\u0456\u0434\u043D\u0430 \u043F\u043E\u0432\u043D\u0430 \u043F\u0435\u0440\u0435\u0440\u043E\u0431\u043A\u0430', color: '#c0392b' };
+}
+
+function barClass(pct) {
+  if (pct >= 80) return 'bar-high';
+  if (pct >= 60) return 'bar-mid';
+  if (pct >= 40) return 'bar-low';
+  return 'bar-fail';
+}
+function scoreClass(pct) {
+  if (pct >= 80) return 'score-high';
+  if (pct >= 60) return 'score-mid';
+  if (pct >= 40) return 'score-low';
+  return 'score-fail';
+}
+
+// ============================================================
+// LOADING
+// ============================================================
+function runLoading(cb) {
+  var steps = 6, cur = 0;
+  document.getElementById('loadWrap').classList.add('show');
+  for (var i = 0; i < steps; i++) {
+    document.getElementById('ls' + i).className = 'ls';
+    document.getElementById('ld' + i).textContent = i + 1;
+  }
+  function next() {
+    if (cur > 0) {
+      document.getElementById('ls' + (cur - 1)).className = 'ls done';
+      document.getElementById('ld' + (cur - 1)).textContent = '\u2713';
+    }
+    if (cur < steps) {
+      document.getElementById('ls' + cur).className = 'ls active';
+      cur++;
+      stepTimer = setTimeout(next, 380);
+    } else {
+      document.getElementById('loadWrap').classList.remove('show');
+      cb();
+    }
+  }
+  next();
+}
+
+// ============================================================
+// RENDER RESULT
+// ============================================================
+function renderResult(r) {
+  var lv = getLevel(r.total);
+  var isCPK = curProc === 'cpk';
+  document.getElementById('resultHeader').className = 'result-header' + (isCPK ? ' cpk' : '');
+  var sc = document.getElementById('scoreCircle');
+  sc.className = 'score-circle' + (isCPK ? ' cpk-circ' : '') + ' ' + scoreClass(r.total);
+  sc.style.borderColor = lv.color + '55';
+  var sn = document.getElementById('scoreNum');
+  sn.textContent = r.total;
+  sn.className = 'score-num' + (isCPK ? ' cpk-num' : '');
+  sn.style.color = lv.color;
+  document.getElementById('resultLevel').textContent = lv.label;
+  document.getElementById('resultLevel').className = 'result-level ' + lv.cls;
+  document.getElementById('resultTitle').textContent = lv.title;
+  document.getElementById('resultProc').textContent = r.proc;
+
+  var html = '';
+  r.criteria.forEach(function(c) {
+    var pct = Math.round(c.score / c.max * 100);
+    html += '<div class="crit-row">'
+      + '<div class="crit-header">'
+      + '<div class="crit-name"><span class="crit-name-icon">' + c.icon + '</span>' + c.name + '</div>'
+      + '<div class="crit-score-badge">' + c.score + ' / ' + c.max + '</div>'
+      + '</div>'
+      + '<div class="crit-bar-wrap"><div class="crit-bar ' + barClass(pct) + '" style="width:' + pct + '%"></div></div>'
+      + (c.note ? '<div class="crit-note">' + c.note + '</div>' : '')
+      + '</div>';
+  });
+  document.getElementById('critGrid').innerHTML = html;
+
+  var at = document.getElementById('analysisText');
+  at.className = 'analysis-text' + (isCPK ? ' cpk-analysis' : '');
+  at.textContent = r.analysis;
+  at.style.borderLeftColor = r.gkuError ? '#c0392b' : '';
+
+  document.getElementById('prosList').innerHTML = r.pros.map(function(x) { return '<li>' + x + '</li>'; }).join('') || '<li>Продовжуйте вдосконалювати заяву</li>';
+  document.getElementById('consList').innerHTML = r.cons.map(function(x) { return '<li>' + x + '</li>'; }).join('') || '<li>Заява не має суттєвих недоліків</li>';
+
+  document.getElementById('resultCard').classList.add('show');
+  document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ============================================================
+// HISTORY
+// ============================================================
+function addHist(total, proc, snippet) {
+  var now = new Date();
+  var t = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+  histArr.unshift({ total: total, proc: proc, snippet: snippet.substring(0, 60), time: t });
+  if (histArr.length > 6) histArr.pop();
+  attempts++;
+  if (total > best) best = total;
+  document.getElementById('pillAttempts').textContent = attempts + (attempts === 1 ? ' спроба' : ' спроб');
+  document.getElementById('pillBest').textContent = 'Рекорд: ' + best;
+  renderHist();
+}
+
+function renderHist() {
+  var grid = document.getElementById('histGrid');
+  if (!histArr.length) {
+    grid.innerHTML = '<div class="hist-empty">Ще немає спроб. Введіть текст та натисніть "Перевірити".</div>';
+    return;
+  }
+  grid.innerHTML = histArr.map(function(h) {
+    var c = h.total >= 90 ? '#3a7d5a' : h.total >= 75 ? '#1a6b63' : h.total >= 60 ? '#8e6c1a' : h.total >= 40 ? '#b5621e' : '#c0392b';
+    return '<div class="hist-item">'
+      + '<div class="hist-score" style="color:' + c + '">' + h.total + '</div>'
+      + '<div class="hist-info"><span class="hist-proc">' + h.proc + '</span>'
+      + '<div class="hist-summary">' + h.snippet + '...</div></div>'
+      + '<div class="hist-time">' + h.time + '</div></div>';
+  }).join('');
+}
+
+// ============================================================
+// ANALYZE
+// ============================================================
+function analyze() {
+  var text = document.getElementById('claimField').value.trim();
+  if (text.length < 50) {
+    alert('Введіть текст позовної заяви (мінімум кілька рядків).');
+    return;
+  }
+  document.getElementById('resultCard').classList.remove('show');
+  document.getElementById('etalonSection').style.display = 'none';
+  document.getElementById('btnAnalyze').disabled = true;
+
+  runLoading(function() {
+    document.getElementById('btnAnalyze').disabled = false;
+    var result = scoreText(text, curProc);
+    renderResult(result);
+    document.getElementById('etalonBox').textContent = buildEtalon(text, curProc);
+    document.getElementById('etalonSection').style.display = 'block';
+    addHist(result.total, result.proc, text);
+  });
+}
+
+init();
+
+</script>
+</body>
+</html>
